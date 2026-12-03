@@ -49,6 +49,17 @@ var deleteTests = []struct {
 		[]int{1, -1, 5, 3},
 		[]int{1, 3, 5},
 	},
+	// repeated indices, including out-of-bounds entries
+	{
+		[]int{1, 2, 3, 4, 5},
+		[]int{3, 1, 3, -1, 5, 1},
+		[]int{1, 3, 5},
+	},
+	{
+		[]int{1},
+		[]int{0, 0},
+		[]int{},
+	},
 }
 
 func TestDelete(t *testing.T) {
