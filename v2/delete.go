@@ -3,7 +3,7 @@ package pie
 import "sort"
 
 // Removes elements at indices in idx from input slice, returns resulting slice.
-// If an index is out of bounds, skip it.
+// Out-of-bounds indices and repeated indices are skipped.
 func Delete[T any](ss []T, idx ...int) []T {
 	// short path O(n) inplace
 	if len(idx) == 1 {
@@ -22,7 +22,7 @@ func Delete[T any](ss []T, idx ...int) []T {
 
 	prev := 0
 	for _, i := range idx {
-		if i < 0 || i >= len(ss) {
+		if i < prev || i >= len(ss) {
 			continue
 		}
 		// Copy by consecutive chunks instead of one by one
