@@ -73,6 +73,11 @@ func (o OfNumericSlice[T]) Filter(condition func(T) bool) OfNumericSlice[T] {
 	return OfNumericSlice[T]{Filter(o.Result, condition)}
 }
 
+// FilterMap keeps the transformed values for which fn returns true.
+func (o OfNumericSlice[T]) FilterMap(fn func(T) (T, bool)) OfNumericSlice[T] {
+	return OfNumericSlice[T]{FilterMap(o.Result, fn)}
+}
+
 func (o OfNumericSlice[T]) FilterNot(condition func(T) bool) OfNumericSlice[T] {
 	return OfNumericSlice[T]{FilterNot(o.Result, condition)}
 }

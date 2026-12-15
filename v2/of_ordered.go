@@ -69,6 +69,11 @@ func (o OfOrderedSlice[T]) Filter(condition func(T) bool) OfOrderedSlice[T] {
 	return OfOrderedSlice[T]{Filter(o.Result, condition)}
 }
 
+// FilterMap keeps the transformed values for which fn returns true.
+func (o OfOrderedSlice[T]) FilterMap(fn func(T) (T, bool)) OfOrderedSlice[T] {
+	return OfOrderedSlice[T]{FilterMap(o.Result, fn)}
+}
+
 func (o OfOrderedSlice[T]) FilterNot(condition func(T) bool) OfOrderedSlice[T] {
 	return OfOrderedSlice[T]{FilterNot(o.Result, condition)}
 }

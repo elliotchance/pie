@@ -76,6 +76,11 @@ func (o OfSlice[T]) Filter(condition func(T) bool) OfSlice[T] {
 	return OfSlice[T]{Filter(o.Result, condition)}
 }
 
+// FilterMap keeps the transformed values for which fn returns true.
+func (o OfSlice[T]) FilterMap(fn func(T) (T, bool)) OfSlice[T] {
+	return OfSlice[T]{FilterMap(o.Result, fn)}
+}
+
 // FilterNot works the same as Filter, with a negated condition. That is, it will
 // return a new slice only containing the elements that returned false from the
 // condition. The returned slice may contain zero elements (nil).
