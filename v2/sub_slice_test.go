@@ -106,3 +106,10 @@ func TestSubSlice(t *testing.T) {
 		})
 	}
 }
+
+func TestSubSlicePreservesInput(t *testing.T) {
+	storage := []int{1, 2, 3, 4, 5, 6}
+
+	assert.Equal(t, []int{2, 3, 0, 0}, pie.SubSlice(storage[:3], 1, 5))
+	assert.Equal(t, []int{1, 2, 3, 4, 5, 6}, storage)
+}
