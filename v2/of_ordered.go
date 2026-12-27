@@ -154,6 +154,10 @@ func (o OfOrderedSlice[T]) Mode() OfOrderedSlice[T] {
 	return OfOrderedSlice[T]{Mode(o.Result)}
 }
 
+func (o OfOrderedSlice[T]) Remove(values ...T) OfOrderedSlice[T] {
+	return OfOrderedSlice[T]{Remove(o.Result, values...)}
+}
+
 func (o OfOrderedSlice[T]) Reverse() OfOrderedSlice[T] {
 	return OfOrderedSlice[T]{Reverse(o.Result)}
 }

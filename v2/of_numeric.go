@@ -174,6 +174,10 @@ func (o OfNumericSlice[T]) Reduce(reducer func(T, T) T) T {
 	return Reduce(o.Result, reducer)
 }
 
+func (o OfNumericSlice[T]) Remove(values ...T) OfNumericSlice[T] {
+	return OfNumericSlice[T]{Remove(o.Result, values...)}
+}
+
 func (o OfNumericSlice[T]) Reverse() OfNumericSlice[T] {
 	return OfNumericSlice[T]{Reverse(o.Result)}
 }
