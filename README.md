@@ -73,6 +73,15 @@ func main() {
 }
 ```
 
+Use `Remove` to drop all occurrences of specific values, or `Delete` to
+remove elements by index. `Remove` preserves the order and duplicates of
+the remaining elements and is also available on `OfOrdered` and `OfNumeric`.
+
+```go
+names := []string{"Bob", "Jane", "Bob", "Sally"}
+fmt.Println(pie.Remove(names, "Jane", "Sally")) // [Bob Bob]
+```
+
 You can find the
 [full documentation here](https://pkg.go.dev/github.com/elliotchance/pie/v2).
 
