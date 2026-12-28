@@ -1,6 +1,10 @@
 package pie
 
-import "golang.org/x/exp/constraints"
+import (
+	"reflect"
+
+	"golang.org/x/exp/constraints"
+)
 
 // Median returns the value separating the higher half from the lower half of a
 // data sample.
@@ -63,7 +67,14 @@ func Median[T constraints.Integer | constraints.Float](ss []T) T {
 
 	if n%2 == 1 {
 		return work[n/2]
-	} else {
-		return (work[n/2-1] + work[n/2]) / 2
 	}
+	// Average the two middle values without overflowing: a+b wraps
+	// for large integers (and is +Inf for large floats). Halving
+	// first is exact for floats; integers also need the mean of the
+	// two remainders, so that e.g. Median([1, 1]) is 1, not 0.
+	a, b := work[n/2-1], work[n/2]
+	if kind := reflect.ValueOf(a).Kind(); kind == reflect.Float32 || kind == reflect.Float64 {
+		return a/2 + b/2
+	}
+	return a/2 + b/2 + (a-a/2*2+b-b/2*2)/2
 }
