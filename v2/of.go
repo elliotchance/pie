@@ -97,6 +97,15 @@ func (o OfSlice[T]) FindFirstUsing(fn func(value T) bool) int {
 	return FindFirstUsing(o.Result, fn)
 }
 
+// FindLastUsing will return the index of the last element when the callback
+// returns true or -1 if no element is found. The elements are checked from last
+// to first.
+//
+// If the list is empty then -1 is always returned.
+func (o OfSlice[T]) FindLastUsing(fn func(value T) bool) int {
+	return FindLastUsing(o.Result, fn)
+}
+
 // First returns the first element or a zero value if there are no elements.
 func (o OfSlice[T]) First() T {
 	return First(o.Result)

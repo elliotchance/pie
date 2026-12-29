@@ -78,8 +78,20 @@ func (o OfOrderedSlice[T]) FilterNot(condition func(T) bool) OfOrderedSlice[T] {
 	return OfOrderedSlice[T]{FilterNot(o.Result, condition)}
 }
 
+func (o OfOrderedSlice[T]) FindFirst(lookingFor T) int {
+	return FindFirst(o.Result, lookingFor)
+}
+
 func (o OfOrderedSlice[T]) FindFirstUsing(fn func(value T) bool) int {
 	return FindFirstUsing(o.Result, fn)
+}
+
+func (o OfOrderedSlice[T]) FindLast(lookingFor T) int {
+	return FindLast(o.Result, lookingFor)
+}
+
+func (o OfOrderedSlice[T]) FindLastUsing(fn func(value T) bool) int {
+	return FindLastUsing(o.Result, fn)
 }
 
 func (o OfOrderedSlice[T]) First() T {
