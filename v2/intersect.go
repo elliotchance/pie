@@ -5,29 +5,31 @@ package pie
 // It returns slice without any duplicates.
 // If zero slice arguments are provided, then nil is returned.
 func Intersect[T comparable](ss []T, slices ...[]T) (ss2 []T) {
-	if slices == nil {
+	if len(ss) == 0 || len(slices) == 0 {
 		return nil
 	}
 
-	var uniqs = make([]map[T]struct{}, len(slices))
-	for i := 0; i < len(slices); i++ {
-		m := make(map[T]struct{})
-		for _, el := range slices[i] {
-			m[el] = struct{}{}
+	// Track only the values in the first slice. A value advances once per
+	// slice and cannot catch up after missing a slice.
+	seen := make(map[T]int)
+	for _, el := range ss {
+		seen[el] = 1
+	}
+	for i, slice := range slices {
+		found := false
+		for _, el := range slice {
+			if seen[el] == i+1 {
+				seen[el] = i + 2
+				found = true
+			}
 		}
-		uniqs[i] = m
+		if !found {
+			return nil
+		}
 	}
 
-	var containsInAll = false
-	for _, el := range Unique(ss) {
-		for _, u := range uniqs {
-			if _, exists := u[el]; !exists {
-				containsInAll = false
-				break
-			}
-			containsInAll = true
-		}
-		if containsInAll {
+	for el, count := range seen {
+		if count == len(slices)+1 {
 			ss2 = append(ss2, el)
 		}
 	}
