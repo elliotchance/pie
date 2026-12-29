@@ -5,17 +5,20 @@ import "sort"
 // Removes elements at indices in idx from input slice, returns resulting slice.
 // Out-of-bounds indices and repeated indices are skipped.
 func Delete[T any](ss []T, idx ...int) []T {
-	// short path O(n) inplace
+	// short path O(n)
 	if len(idx) == 1 {
 		i := idx[0]
 
 		if i < 0 || i >= len(ss) {
 			return ss
 		}
-		return append(ss[:i], ss[i+1:]...)
+		ss2 := make([]T, 0, len(ss)-1)
+		ss2 = append(ss2, ss[:i]...)
+		return append(ss2, ss[i+1:]...)
 	}
 
 	// long path O(mLog(m) + n)
+	idx = append([]int(nil), idx...)
 	sort.Ints(idx)
 
 	ss2 := make([]T, 0, len(ss))

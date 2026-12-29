@@ -20,8 +20,9 @@ func SubSlice[T any](ss []T, start int, end int) (subSlice []T) {
 		if end <= length {
 			subSlice = ss[start:end]
 		} else {
-			zeroArray := make([]T, end-length)
-			subSlice = append(ss[start:length], zeroArray[:]...)
+			// A new slice, since ss may have more elements after it in its storage.
+			subSlice = make([]T, end-start)
+			copy(subSlice, ss[start:])
 		}
 	} else {
 		zeroArray := make([]T, end-start)

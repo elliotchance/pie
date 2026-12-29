@@ -70,3 +70,14 @@ func TestDelete(t *testing.T) {
 		})
 	}
 }
+
+func TestDeletePreservesInputs(t *testing.T) {
+	for _, idx := range [][]int{{1}, {0}, {3}, {3, 1}, {2, 0, 2}} {
+		ss := []int{1, 2, 3, 4}
+		idxBefore := append([]int(nil), idx...)
+
+		pie.Delete(ss, idx...)
+		assert.Equal(t, []int{1, 2, 3, 4}, ss)
+		assert.Equal(t, idxBefore, idx)
+	}
+}
