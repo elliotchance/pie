@@ -1,7 +1,7 @@
 package pie
 
 import (
-	"reflect"
+	"math"
 
 	"golang.org/x/exp/constraints"
 )
@@ -69,12 +69,24 @@ func Median[T constraints.Integer | constraints.Float](ss []T) T {
 		return work[n/2]
 	}
 	// Average the two middle values without overflowing: a+b wraps
-	// for large integers (and is +Inf for large floats). Halving
-	// first is exact for floats; integers also need the mean of the
-	// two remainders, so that e.g. Median([1, 1]) is 1, not 0.
-	a, b := work[n/2-1], work[n/2]
-	if kind := reflect.ValueOf(a).Kind(); kind == reflect.Float32 || kind == reflect.Float64 {
+	// for large integers (and is +Inf for large floats), while
+	// halving first loses precision for subnormal floats and
+	// truncates each integer remainder separately, which is wrong
+	// when the remainders have opposite signs.
+	a, b := work[n/2-1], work[n/2] // a <= b
+	if T(1)/2 != 0 {
+		// Floats: only halve first if the sum overflows.
+		if mean := (a + b) / 2; !math.IsInf(float64(mean), 0) {
+			return mean
+		}
 		return a/2 + b/2
 	}
-	return a/2 + b/2 + (a-a/2*2+b-b/2*2)/2
+	switch {
+	case a >= 0:
+		return a + (b-a)/2
+	case b < 0:
+		return b - (b-a)/2
+	default: // opposite signs cannot overflow
+		return (a + b) / 2
+	}
 }

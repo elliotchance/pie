@@ -1,6 +1,8 @@
 package pie_test
 
 import (
+	"math"
+
 	"github.com/elliotchance/pie/v2"
 	"github.com/stretchr/testify/assert"
 	"testing"
@@ -22,4 +24,22 @@ func TestMedianEvenOverflow(t *testing.T) {
 	assert.Equal(t, 1e308, pie.Median([]float64{1e308, 1e308}))
 	assert.Equal(t, 1, pie.Median([]int{1, 1}))
 	assert.Equal(t, -1, pie.Median([]int{-3, 0}))
+}
+
+func TestMedianEvenOppositeSignsAndSubnormal(t *testing.T) {
+	assert.Equal(t, 0, pie.Median([]int{-1, 2}))
+	assert.Equal(t, 1, pie.Median([]int{-1, 4}))
+	assert.Equal(t, 0, pie.Median([]int{-4, 3}))
+	assert.Equal(t, int64(0), pie.Median([]int64{math.MinInt64, math.MaxInt64}))
+	assert.Equal(t, 5e-324, pie.Median([]float64{5e-324, 5e-324}))
+
+	// Exhaustively compare every int8 pair with the exact average,
+	// truncated toward zero.
+	for a := -128; a <= 127; a++ {
+		for b := -128; b <= 127; b++ {
+			want := int8((int16(a) + int16(b)) / 2)
+			assert.Equal(t, want, pie.Median([]int8{int8(a), int8(b)}),
+				"Median([%d, %d])", a, b)
+		}
+	}
 }
