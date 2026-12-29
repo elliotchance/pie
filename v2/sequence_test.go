@@ -85,6 +85,26 @@ var sequenceAndSequenceUsingTests = []struct {
 		[]float64{3, 5},
 	},
 	{
+		nil,
+		[]int{0, 5, 4},
+		[]float64{0, 4},
+	},
+	{
+		nil,
+		[]int{0, 7, 3},
+		[]float64{0, 3, 6},
+	},
+	{
+		nil,
+		[]int{0, 2, 5},
+		[]float64{0},
+	},
+	{
+		nil,
+		[]int{5, 0, -4},
+		[]float64{5, 1},
+	},
+	{
 		[]float64{},
 		[]int{-10, -6, 1},
 		[]float64{-10, -9, -8, -7},

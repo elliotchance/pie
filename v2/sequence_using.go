@@ -18,7 +18,7 @@ import "math"
 // others params will be ignored
 func SequenceUsing[T any](ss []T, creator func(int) T, params ...int) []T {
 	var seq = func(min, max, step int) (seq []T) {
-		length := int(math.Round(float64(max-min) / float64(step)))
+		length := int(math.Ceil(float64(max-min) / float64(step)))
 		if length < 1 {
 			return
 		}
