@@ -24,15 +24,15 @@ func Chunk[T any](ss []T, chunkLength int) [][]T {
 
 	var step = l / chunkLength
 	if step == 0 {
-		result = append(result, ss)
+		result = append(result, ss[:l:l])
 		return result
 	}
 	var remain = l % chunkLength
 	for i := 0; i < step; i++ {
-		result = append(result, ss[i*chunkLength:(i+1)*chunkLength])
+		result = append(result, ss[i*chunkLength:(i+1)*chunkLength:(i+1)*chunkLength])
 	}
 	if remain != 0 {
-		result = append(result, ss[step*chunkLength:l])
+		result = append(result, ss[step*chunkLength:l:l])
 	}
 
 	return result
