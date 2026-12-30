@@ -48,3 +48,16 @@ func TestOfIntersectUsing(t *testing.T) {
 		t.Fatalf("Of.IntersectUsing returned %v, want %v", got, want)
 	}
 }
+
+func TestIntersectUsingOrderedAndNumeric(t *testing.T) {
+	words := pie.OfOrdered([]string{"a", "b"}).IntersectUsing(strings.EqualFold, []string{"A"})
+	if !reflect.DeepEqual(words.Result, []string{"a"}) {
+		t.Errorf("ordered intersection: %v", words.Result)
+	}
+
+	equal := func(a, b int) bool { return a%10 == b%10 }
+	numbers := pie.OfNumeric([]int{1, 2, 11}).IntersectUsing(equal, []int{21})
+	if !reflect.DeepEqual(numbers.Result, []int{1}) {
+		t.Errorf("numeric intersection: %v", numbers.Result)
+	}
+}
