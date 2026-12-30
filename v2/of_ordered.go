@@ -118,6 +118,10 @@ func (o OfOrderedSlice[T]) Intersect(slices ...[]T) OfOrderedSlice[T] {
 	return OfOrderedSlice[T]{Intersect(o.Result, slices...)}
 }
 
+func (o OfOrderedSlice[T]) IntersectUsing(equal func(a, b T) bool, slices ...[]T) OfOrderedSlice[T] {
+	return OfOrderedSlice[T]{IntersectUsing(o.Result, equal, slices...)}
+}
+
 func (o OfOrderedSlice[T]) Ints() []int {
 	return Ints(o.Result)
 }

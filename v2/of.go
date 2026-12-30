@@ -122,6 +122,12 @@ func (o OfSlice[T]) Insert(index int, values ...T) OfSlice[T] {
 	return OfSlice[T]{Insert(o.Result, index, values...)}
 }
 
+// IntersectUsing keeps the first occurrence of each value found in every
+// other slice, using equal for both membership and duplicate checks.
+func (o OfSlice[T]) IntersectUsing(equal func(a, b T) bool, slices ...[]T) OfSlice[T] {
+	return OfSlice[T]{IntersectUsing(o.Result, equal, slices...)}
+}
+
 // Last returns the last element or a zero value if there are no elements.
 func (o OfSlice[T]) Last() T {
 	return Last(o.Result)

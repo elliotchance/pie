@@ -122,6 +122,10 @@ func (o OfNumericSlice[T]) Intersect(slices ...[]T) OfNumericSlice[T] {
 	return OfNumericSlice[T]{Intersect(o.Result, slices...)}
 }
 
+func (o OfNumericSlice[T]) IntersectUsing(equal func(a, b T) bool, slices ...[]T) OfNumericSlice[T] {
+	return OfNumericSlice[T]{IntersectUsing(o.Result, equal, slices...)}
+}
+
 func (o OfNumericSlice[T]) Ints() []int {
 	return Ints(o.Result)
 }
