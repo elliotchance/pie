@@ -88,6 +88,12 @@ func (o OfSlice[T]) FilterNot(condition func(T) bool) OfSlice[T] {
 	return OfSlice[T]{FilterNot(o.Result, condition)}
 }
 
+// FindAllUsing calls fn once per element in input order and returns the
+// indices for which fn returns true. If no elements match, it returns nil.
+func (o OfSlice[T]) FindAllUsing(fn func(value T) bool) []int {
+	return FindAllUsing(o.Result, fn)
+}
+
 // FindFirstUsing will return the index of the first element when the callback
 // returns true or -1 if no element is found.
 // It follows the same logic as the findIndex() function in Javascript.
