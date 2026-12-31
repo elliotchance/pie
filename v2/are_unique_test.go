@@ -45,3 +45,26 @@ func TestAreUnique(t *testing.T) {
 		})
 	}
 }
+
+func BenchmarkAreUnique(b *testing.B) {
+	ids := make([]int, 256)
+	for i := range ids {
+		ids[i] = i
+	}
+	for _, tc := range []struct {
+		name string
+		last int
+	}{
+		{"all distinct", 255},
+		{"duplicate at end", 0},
+	} {
+		ids[255] = tc.last
+		b.Run(tc.name, func(b *testing.B) {
+			for i := 0; i < b.N; i++ {
+				if pie.AreUnique(ids) != (tc.last == 255) {
+					b.Fatal("unexpected result")
+				}
+			}
+		})
+	}
+}
