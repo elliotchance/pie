@@ -122,6 +122,11 @@ func (o OfSlice[T]) Insert(index int, values ...T) OfSlice[T] {
 	return OfSlice[T]{Insert(o.Result, index, values...)}
 }
 
+// Join formats each element with %v and joins the results with glue.
+func (o OfSlice[T]) Join(glue string) string {
+	return Join(o.Result, glue)
+}
+
 // Last returns the last element or a zero value if there are no elements.
 func (o OfSlice[T]) Last() T {
 	return Last(o.Result)
